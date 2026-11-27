@@ -217,3 +217,14 @@ button:active {
     height: 20px;
   }
 }
+
+.error{
+  color: red;
+}
+.success{
+  color: green;
+}
+
+.success, .error{
+  font-weight: bold;
+}

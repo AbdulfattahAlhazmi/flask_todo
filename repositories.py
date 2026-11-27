@@ -10,14 +10,15 @@ class TodoRepository:
         self.session.add(task)
         try:
             self.session.commit()
-            return task
+            return True, task
         except Exception:
             self.session.rollback()
-            return f"Error in inserting a new task!", 400
+            return False, "خطأ في حفظ المهمة في قاعدة البيانات"
         
     def get_all(self):
         stmt = select(Todo).order_by(Todo.completed, Todo.importance, Todo.created_at.desc())
-        return self.session.scalars(stmt).all()
+        tasks = self.session.scalars(stmt).all()
+        return True, tasks
 
 
     def get_specific(self, *columns, term: str | None = None):
@@ -30,19 +31,22 @@ class TodoRepository:
             stmt = stmt.where(Todo.content.ilike(f"%{term}%"))
 
         stmt = stmt.order_by(Todo.completed, Todo.importance,Todo.created_at.desc())
-        return self.session.execute(stmt).all()
+        tasks = self.session.execute(stmt).all()
+        return True, tasks
 
     def get_by_id(self, id):
-        return self.session.get(Todo, id)
+        task= self.session.get(Todo, id)
+        return True, task
 
 
     def delete_task(self, id):
         try:
             self.session.delete(id)
             self.session.commit()
+            return True, ""
         except:
             self.session.rollback()
-            return f"Error in deleting the task!", 400
+            return False, "خطأ في حذف المهمة من قاعدة البيانات"
 
     def update(self, task, *, content, importance, completed):
         if task is not None:
@@ -54,6 +58,7 @@ class TodoRepository:
                 task.completed = bool(completed)
             try:
                 self.session.commit()
+                return True, ""
             except Exception as e:
                 self.session.rollback()
-                return f"Error {e}"
+                return False, f"Error {e}"
