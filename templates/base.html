@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static', filename='css/main.css')}}">
+    {%block title%}
+    <title></title>
+    {%endblock%}
+</head>
+<body>
+    <div class="page-frame">
+        <div class="content">
+            <img src="{{url_for('static', filename='images/list.png')}}" alt="">
+            <h1>{{config.APP_TITLE}}</h1>
+            <img src="{{url_for('static', filename='images/list.png')}}" alt="">
+            {%block body%}
+            {%endblock%}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,219 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: sans-serif;
+  direction: rtl;
+  overflow-x: hidden;
+}
+
+.page-frame {
+  border: 1px solid #aaa;
+  min-height: calc(100vh - 40px);
+  width: min(760px, calc(100% - 24px));
+  margin: 12px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+}
+
+.content {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
+/* حاوية التمرير للهواتف فقط دون إضافة إطار خارجي مزعج أو كسر الجدول */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 12px auto;
+}
+
+/* جدول يتأقلم مع عرض الحاوية ويزيد ارتفاع صفوفه تلقائياً مع المحتوى */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: auto;
+  margin: 0 auto;
+}
+
+table,
+td,
+th {
+  border: 1px solid #aaa;
+}
+
+th {
+  min-height: 34px;
+  height: auto;
+  padding: 8px 10px;
+  background-color: #ddd;
+}
+
+td {
+  height: auto;
+  min-height: 36px;
+  text-align: center;
+  padding: 8px 10px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+tr:nth-child(odd) {
+  background-color: azure;
+}
+
+tr.completed {
+  background-color: #333;
+  color: #fff;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  width: 48px;
+  height: auto;
+}
+
+img,
+h1 {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+h1 {
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  margin: 0 8px;
+}
+
+.critical {
+  color: red;
+}
+
+h4 {
+  background-color: blanchedalmond;
+  padding: 10px 14px;
+  border-radius: 20px;
+  font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+}
+
+/* Form layout: one line on desktop, wraps cleanly on small screens */
+.form form {
+  margin: 16px auto 12px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+input,
+select {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font-size: 16px; /* Prevents iOS Safari auto-zoom on input focus */
+  background-color: #fff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.form input[type="text"],
+.form #content,
+input[type="text"] {
+  flex: 1 1 200px;
+  min-width: 0;
+  width: 100%;
+}
+
+.form select {
+  width: auto;
+  max-width: 100%;
+  flex: 0 1 auto;
+}
+
+button {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #fff;
+  background-color: #007bff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .page-frame {
+    width: calc(100% - 12px);
+    margin: 6px auto;
+    padding: 12px 10px;
+    min-height: calc(100vh - 12px);
+  }
+
+  img {
+    width: 34px;
+  }
+
+  .form form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form input[type="text"],
+  .form #content,
+  .form select,
+  .form button {
+    width: 100%;
+    flex: none;
+  }
+
+  th,
+  td {
+    padding: 6px 4px;
+    font-size: 13px;
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+}

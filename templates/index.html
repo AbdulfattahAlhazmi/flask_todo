@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{%block title%}
+<title>{{config.APP_TITLE}}</title>
+{%endblock%}
+
+
+{%block body%}
+<br>
+<br>
+{%set count = tasks|length %}
+{% set ns = namespace(incomplete=0) %}
+{% for task in tasks or [] %}
+    {% if not task.completed %}
+        {% set ns.incomplete = ns.incomplete + 1 %}
+    {% endif %}
+{% endfor %}
+<h4 dir="rtl" {%if count == 0%}hidden{%endif%}>
+{%if ns.incomplete == 1%}
+لديك <span class="critical">مهمة واحدة</span> لإنجازها
+{%elif ns.incomplete == 2%}
+لديك <span class="critical">مهمتان</span> لإنجازهما
+{%elif ns.incomplete >= 3 and ns.incomplete <=10%}
+لديك <span class="critical">{{ns.incomplete}}</span> مهام لإنجازها
+{%else%}
+لديك <span class="critical">{{ns.incomplete}}</span> مهمة لإنجازها
+{%endif%}
+</h4>
+<div class="form">
+    <form action="{{url_for('index')}}" method="post">
+    <input type="text" name="content" id="content" placeholder="أدخل مهمة ...">
+    <select name="importance">
+        <option value="1">1- مهم و عاجل</option>
+        <option value="2">2- مهم و غير عاجل</option>
+        <option value="3">3- غير مهم و عاجل</option>
+        <option selected value="4">4- غير مهم و غير عاجل</option>
+    </select>
+    <button>أضف مهمة</button>
+    </form>
+    <form action="{{ url_for('search') }}" method="GET">
+        <input type="text" name="q" value="{{ term or '' }}" placeholder=" بحث جزئي ">
+        <button type="submit">  بحث بكلمة أو جزء منها  </button>
+    </form>
+</div>
+<div class="table-wrap">
+    <table>
+        <tr>
+            <th>م</th>
+            <th>المهمة</th>
+            <th>الأهمية</th>
+            <th>الوقت</th>
+            <th>إجراء</th>
+            <th>تم</th>
+        </tr>
+        {% for task in tasks %}
+        <tr class="{% if task.completed %}completed{% endif %}">
+            <td>{{task.id}}</td>
+            <td>{{task.content}}</td>
+            <td>{{task.importance}}</td>
+            <td>{{task.created_at}}</td>
+            <td>
+                <a href="{{url_for('delete', task_id=task.id)}}">
+                    <img class="icon" src="{{url_for('static', filename='images/delete.webp')}}" alt="DELETE"
+                    onclick="return confirm('هل أنت متأكد من حذف هذه المهمة؟')">
+                </a>
+                <a href="{{url_for('update', task_id=task.id)}}">
+                    <img class="icon" src="{{url_for('static', filename='images/update.webp')}}" alt="DELETE">
+                </a>
+            </td>
+            <td>
+                <form action="{{ url_for('toggle_completed', task_id=task.id) }}" method="POST">
+                    <input type="checkbox" name="done" {% if task.completed %}checked{% endif %}
+                        onchange="this.form.submit()">
+                </form>
+            </td>
+        </tr>
+        {%else%}
+        <tr><td class="critical" colspan="6" style="font-weight: bolder;">لا توجد مهام لإنجازها .. أضف مهمة جديدة</td></tr>
+        {%endfor%}
+    </table>
+</div>
+{%endblock%}
