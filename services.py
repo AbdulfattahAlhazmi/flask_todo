@@ -11,7 +11,7 @@ class TodoService:
         cleaned = self.clean_content(content)
         if not cleaned:
             return False, "يجب إدخال مهمة"
-        if len(cleaned) > 10:
+        if len(cleaned) > 100:
             return False, "يجب أن تكون المهمة بين حرف واحد و 100 حرف"
         return True, cleaned
 
