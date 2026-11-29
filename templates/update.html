@@ -1,16 +1,24 @@
 {%extends 'base.html'%}
 {%block body%}
-<h2 style="color: blue;">صفحة تعديل المهمة</h2>
-<div class="form">
-    <form action="{{url_for('update', task_id=task.id)}}" method="post">
-        <textarea cols="38" rows="6" name="content_for_update" id="textarea">{{task.content}}</textarea><br>
-        <select name="importance">
-            <option value="1" {%if task.importance == 1%}selected{%endif%}>1- مهم و عاجل</option>
-            <option value="2" {%if task.importance == 2%}selected{%endif%}>2- مهم و غير عاجل</option>
-            <option value="3" {%if task.importance == 3%}selected{%endif%}>3- غير مهم و عاجل</option>
-            <option value="4" {%if task.importance == 4%}selected{%endif%}>4- غير مهم و غير عاجل</option>
-        </select>
-        <button>تعديل المهمة</button>
-    </form>
-</div>
+<h2 class="rtl" style="color: blue;">صفحة تعديل المهمة</h2>
+<section class="panel rtl">
+    <div class="section-heading">
+        <div>
+            <h2>مهامي</h2>
+            <p>عدل المهمة الحالية </p>
+        </div>
+    </div>
+    <div class="form">
+        <form action="{{url_for('update', task_id=task.id)}}" method="post" class="search-form">
+            <input type="text" name="content_for_update" value="{{task.content}}"><br>
+            <select name="importance">
+                <option value="1" {%if task.importance==1%}selected{%endif%}>1- مهم و عاجل</option>
+                <option value="2" {%if task.importance==2%}selected{%endif%}>2- مهم و غير عاجل</option>
+                <option value="3" {%if task.importance==3%}selected{%endif%}>3- غير مهم و عاجل</option>
+                <option value="4" {%if task.importance==4%}selected{%endif%}>4- غير مهم و غير عاجل</option>
+            </select>
+            <button>تعديل المهمة</button>
+        </form>
+    </div>
+</section>
 {%endblock%}

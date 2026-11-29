@@ -40,17 +40,6 @@ def index():
         db_session.close()
 
 
-@app.route("/search", methods=["GET", "POST"])
-def search():
-    db_session, service = get_session_repo()
-    term = (request.args.get("q") or "").strip()
-    try:
-        _, tasks = service.get_tasks(term=term or None)
-        return render_template("index.html", tasks=tasks, term=term)
-    finally:
-        db_session.close()
-
-
 @app.route("/delete/<int:task_id>", methods=["GET", "POST"])
 def delete(task_id):
     db_session, service = get_session_repo()

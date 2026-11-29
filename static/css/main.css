@@ -483,3 +483,7 @@ input, select, button {
 .filter-form select:focus {
     border-color: var(--primary);
 }
+
+.rtl{
+    direction: rtl;
+}

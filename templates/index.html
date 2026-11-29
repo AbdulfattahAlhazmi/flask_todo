@@ -121,13 +121,9 @@
         </div>
 
         <!-- Search -->
-        <form action="{{ url_for('search') }}" method="GET" class="search-form">
+        <form action="{{ url_for('index') }}" method="GET" class="search-form">
             <input type="text" name="q" value="{{ term or '' }}" placeholder="ابحث عن مهمة...">
-            <button type="submit">بحث</button>
-        </form>
-        <!-- Filter by importance -->
-
-        <form action="{{ url_for('index') }}" method="GET" class="filter-form">
+            
             <select name="importance" onchange="this.form.submit()">
                 <option value="">جميع مستويات الأهمية</option>
                 <option value="1" {% if selected_importance=='1' %}selected{% endif %}>
@@ -143,7 +139,8 @@
                     غير مهم وغير عاجل
                 </option>
             </select>
-
+            
+            <button type="submit">بحث</button>
         </form>
 
         <!-- Table -->
