@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block title %}
@@ -20,26 +19,26 @@
     </header>
 
     {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            <div class="flash-container">
-                {% for category, message in messages %}
-                    <div class="flash {{ category }}">
-                        {{ message }}
-                    </div>
-                {% endfor %}
-            </div>
-        {% endif %}
+    {% if messages %}
+    <div class="flash-container">
+        {% for category, message in messages %}
+        <div class="flash {{ category }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
     {% endwith %}
 
     {% set count = tasks|length %}
     {% set ns = namespace(incomplete=0, completed=0) %}
 
     {% for task in tasks or [] %}
-        {% if task.completed %}
-            {% set ns.completed = ns.completed + 1 %}
-        {% else %}
-            {% set ns.incomplete = ns.incomplete + 1 %}
-        {% endif %}
+    {% if task.completed %}
+    {% set ns.completed = ns.completed + 1 %}
+    {% else %}
+    {% set ns.incomplete = ns.incomplete + 1 %}
+    {% endif %}
     {% endfor %}
 
     <!-- Statistics -->
@@ -74,8 +73,7 @@
         </div>
 
         <div class="progress-track">
-            <div class="progress-fill"
-                 style="width: {{ (ns.completed / count) * 100 }}%">
+            <div class="progress-fill" style="width: {{ (ns.completed / count) * 100 }}%">
             </div>
         </div>
     </section>
@@ -92,14 +90,9 @@
             <span class="section-symbol">＋</span>
         </div>
 
-        <form action="{{ url_for('index') }}" method="post"
-              class="task-form">
+        <form action="{{ url_for('index') }}" method="post" class="task-form">
 
-            <input type="text"
-                   name="content"
-                   id="content"
-                   placeholder="اكتب المهمة هنا..."
-                   required>
+            <input type="text" name="content" id="content" placeholder="اكتب المهمة هنا..." required>
 
             <select name="importance">
                 <option value="1">1 - مهم وعاجل</option>
@@ -128,15 +121,28 @@
         </div>
 
         <!-- Search -->
-        <form action="{{ url_for('search') }}"
-              method="GET" class="search-form">
-
-            <input type="text"
-                   name="q"
-                   value="{{ term or '' }}"
-                   placeholder="ابحث عن مهمة...">
-
+        <form action="{{ url_for('search') }}" method="GET" class="search-form">
+            <input type="text" name="q" value="{{ term or '' }}" placeholder="ابحث عن مهمة...">
             <button type="submit">بحث</button>
+        </form>
+        <!-- Filter by importance -->
+
+        <form action="{{ url_for('index') }}" method="GET" class="filter-form">
+            <select name="importance" onchange="this.form.submit()">
+                <option value="">جميع مستويات الأهمية</option>
+                <option value="1" {% if selected_importance=='1' %}selected{% endif %}>
+                    مهم وعاجل
+                </option>
+                <option value="2" {% if selected_importance=='2' %}selected{% endif %}>
+                    مهم وغير عاجل
+                </option>
+                <option value="3" {% if selected_importance=='3' %}selected{% endif %}>
+                    غير مهم وعاجل
+                </option>
+                <option value="4" {% if selected_importance=='4' %}selected{% endif %}>
+                    غير مهم وغير عاجل
+                </option>
+            </select>
 
         </form>
 
@@ -171,13 +177,13 @@
                         <td>
                             <span class="priority priority-{{ task.importance }}">
                                 {% if task.importance == 1 %}
-                                    مهم وعاجل
+                                مهم وعاجل
                                 {% elif task.importance == 2 %}
-                                    مهم
+                                مهم
                                 {% elif task.importance == 3 %}
-                                    عاجل
+                                عاجل
                                 {% else %}
-                                    عادي
+                                عادي
                                 {% endif %}
                             </span>
                         </td>
@@ -189,14 +195,11 @@
                         <td>
                             <div class="actions">
 
-                                <a href="{{ url_for('update', task_id=task.id) }}"
-                                   class="action-btn edit"
-                                   title="تعديل">✎</a>
+                                <a href="{{ url_for('update', task_id=task.id) }}" class="action-btn edit"
+                                    title="تعديل">✎</a>
 
-                                <a href="{{ url_for('delete', task_id=task.id) }}"
-                                   class="action-btn delete"
-                                   title="حذف"
-                                   onclick="return confirm('هل أنت متأكد من حذف هذه المهمة؟')">
+                                <a href="{{ url_for('delete', task_id=task.id) }}" class="action-btn delete" title="حذف"
+                                    onclick="return confirm('هل أنت متأكد من حذف هذه المهمة؟')">
                                     ×
                                 </a>
 
@@ -204,14 +207,11 @@
                         </td>
 
                         <td>
-                            <form action="{{ url_for('toggle_completed', task_id=task.id) }}"
-                                  method="POST">
+                            <form action="{{ url_for('toggle_completed', task_id=task.id) }}" method="POST">
 
                                 <label class="task-checkbox">
-                                    <input type="checkbox"
-                                           name="done"
-                                           {% if task.completed %}checked{% endif %}
-                                           onchange="this.form.submit()">
+                                    <input type="checkbox" name="done" {% if task.completed %}checked{% endif %}
+                                        onchange="this.form.submit()">
                                     <span class="checkmark"></span>
                                 </label>
 

@@ -21,7 +21,7 @@ class TodoRepository:
         return True, tasks
 
 
-    def get_specific(self, *columns, term: str | None = None):
+    def get_specific(self, *columns, term: str | None = None, importance: str | None = None):
         if not columns:
             return self.get_all()
 
@@ -29,6 +29,8 @@ class TodoRepository:
 
         if term:
             stmt = stmt.where(Todo.content.ilike(f"%{term}%"))
+        if importance:
+            stmt = stmt.where(Todo.importance == int(importance))
 
         stmt = stmt.order_by(Todo.completed, Todo.importance,Todo.created_at.desc())
         tasks = self.session.execute(stmt).all()

@@ -28,8 +28,14 @@ def index():
                 flash("تمت إضافة المهمة بنجاح", "success")
             return redirect(url_for("index"))
 
-        _, tasks = service.get_tasks()
-        return render_template("index.html", tasks=tasks)
+        importance = request.args.get('importance', '')
+        if importance in ('1', '2', '3', '4'):
+            _, tasks = service.get_tasks(importance=importance)
+            return render_template("index.html", tasks=tasks,  selected_importance=importance)
+        else:
+            _, tasks = service.get_tasks()
+            return render_template("index.html", tasks=tasks)
+        
     finally:
         db_session.close()
 

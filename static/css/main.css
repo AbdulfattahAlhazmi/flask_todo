@@ -467,3 +467,19 @@ input, select, button {
         height: 50px;
     }
 }
+
+.filter-form select {
+    padding: 11px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: white;
+    color: var(--text);
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    min-width: 200px;
+}
+
+.filter-form select:focus {
+    border-color: var(--primary);
+}

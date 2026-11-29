@@ -33,11 +33,11 @@ class TodoService:
 
         return self.repo.create_task(content_val, importance_val)
 
-    def get_tasks(self, term=None):
+    def get_tasks(self, term=None, importance=None):
         from database import Todo
         return self.repo.get_specific(
             Todo.id, Todo.content, Todo.importance, Todo.completed, Todo.created_at,
-            term=term
+            term=term, importance=importance
         )
 
     def get_task(self, task_id):
